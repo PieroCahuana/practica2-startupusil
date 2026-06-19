@@ -1,0 +1,303 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --azul: #1f4e79;
+  --azul-claro: #2e75b6;
+  --fondo: #f5f7fa;
+  --tarjeta: #ffffff;
+  --texto: #1c2530;
+  --texto-suave: #5b6675;
+  --borde: #e1e6ec;
+
+  --estado-pendiente: #9aa5b1;
+  --estado-proceso: #d9962b;
+  --estado-revision: #6a4fb3;
+  --estado-finalizado: #2f9e63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--azul);
+  color: white;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.app-header h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.app-header .subtitulo {
+  font-size: 13px;
+  color: #cfe0ee;
+  margin-top: 2px;
+}
+
+nav.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+nav.tabs button {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+nav.tabs button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+nav.tabs button.activo {
+  background: white;
+  color: var(--azul);
+}
+
+main {
+  flex: 1;
+  padding: 28px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+h2.titulo-seccion {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  color: var(--azul);
+  margin-bottom: 4px;
+}
+
+p.descripcion-seccion {
+  color: var(--texto-suave);
+  margin-top: 0;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.layout-dos-columnas {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 800px) {
+  .layout-dos-columnas {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 18px;
+  }
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.formulario label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  color: var(--texto);
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fbfcfd;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 1px;
+  border-color: var(--azul-claro);
+}
+
+.boton-primario {
+  margin-top: 18px;
+  width: 100%;
+  background: var(--azul);
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-primario:hover {
+  background: var(--azul-claro);
+}
+
+.boton-secundario {
+  background: none;
+  border: 1px solid var(--borde);
+  color: var(--texto-suave);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  border-color: var(--azul-claro);
+  color: var(--azul-claro);
+}
+
+.lista-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fbfcfd;
+}
+
+.item-fila .nombre {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.item-fila .meta {
+  font-size: 12px;
+  color: var(--texto-suave);
+  margin-top: 2px;
+}
+
+.mensaje-vacio {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-style: italic;
+  padding: 14px 0;
+}
+
+.mensaje-error {
+  background: #fde8e8;
+  color: #a02323;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* Tablero Kanban */
+.tablero-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .tablero-kanban {
+    grid-template-columns: 1fr;
+  }
+}
+
+.columna-kanban {
+  background: #eef1f5;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 120px;
+}
+
+.columna-kanban h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 6px 12px;
+  color: var(--texto-suave);
+}
+
+.punto-estado {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tarjeta-tarea {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--borde);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta-tarea .titulo-tarea {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.tarjeta-tarea .meta-tarea {
+  font-size: 12px;
+  color: var(--texto-suave);
+  margin-bottom: 8px;
+}
+
+.tarjeta-tarea select {
+  width: 100%;
+  font-size: 12px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--borde);
+}
